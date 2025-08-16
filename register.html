@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Student Olympiad BD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="includes/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#10b981',
+                        dark: '#111827'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-inter bg-gray-50">
+    <!-- Navigation Container -->
+    <div id="navbar-container"></div>
+    
+    <script>
+        // Load the navbar component
+        fetch('includes/navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar-container').innerHTML = data;
+                
+                // Highlight current page in navbar after it loads
+                setTimeout(() => {
+                    // Update desktop menu
+                    const desktopLinks = document.querySelectorAll('.hidden.md\\:flex a');
+                    desktopLinks.forEach(link => {
+                        if (link.textContent.trim() === 'Register') {
+                            link.classList.remove('text-dark', 'hover:text-primary');
+                            link.classList.add('text-primary');
+                        }
+                    });
+                    
+                    // Update mobile menu
+                    const mobileLinks = document.querySelectorAll('#mobile-menu a');
+                    mobileLinks.forEach(link => {
+                        if (link.textContent.trim() === 'Register') {
+                            link.classList.remove('text-dark', 'hover:text-primary');
+                            link.classList.add('text-primary');
+                        }
+                    });
+                }, 100);
+            });
+    </script>
+
+    <!-- Registration Form -->
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <!-- Progress Steps -->
+            <div class="flex justify-between mb-8">
+                <div class="step-indicator flex-1 text-center" data-step="1">
+                    <div class="w-8 h-8 mx-auto mb-2 rounded-full bg-primary text-white flex items-center justify-center font-bold">1</div>
+                    <div class="text-sm font-medium text-primary">Personal Info</div>
+                </div>
+                <div class="step-indicator flex-1 text-center" data-step="2">
+                    <div class="w-8 h-8 mx-auto mb-2 rounded-full bg-gray-300 text-white flex items-center justify-center font-bold">2</div>
+                    <div class="text-sm font-medium text-gray-500">School Details</div>
+                </div>
+                <div class="step-indicator flex-1 text-center" data-step="3">
+                    <div class="w-8 h-8 mx-auto mb-2 rounded-full bg-gray-300 text-white flex items-center justify-center font-bold">3</div>
+                    <div class="text-sm font-medium text-gray-500">Event Selection</div>
+                </div>
+                <div class="step-indicator flex-1 text-center" data-step="4">
+                    <div class="w-8 h-8 mx-auto mb-2 rounded-full bg-gray-300 text-white flex items-center justify-center font-bold">4</div>
+                    <div class="text-sm font-medium text-gray-500">Payment</div>
+                </div>
+            </div>
+
+            <!-- Form Steps -->
+            <form id="registrationForm" class="space-y-6">
+                <!-- Step 1: Personal Information -->
+                <div class="form-step" id="step1">
+                    <h2 class="text-2xl font-bold text-dark mb-6">Personal Information</h2>
+                    <div class="grid grid-cols-1 gap-6">
+                        <div>
+                            <label for="fullName" class="block text-sm font-medium text-gray-700">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                            <div class="error-message text-red-500 text-sm mt-1 hidden"></div>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                            <input type="email" id="email" name="email" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                            <div class="error-message text-red-500 text-sm mt-1 hidden"></div>
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                            <div class="error-message text-red-500 text-sm mt-1 hidden"></div>
+                        </div>
+                        <div>
+                            <label for="dateOfBirth" class="block text-sm font-medium text-gray-700">Date of Birth</label>
+                            <input type="date" id="dateOfBirth" name="dateOfBirth" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                            <div class="error-message text-red-500 text-sm mt-1 hidden"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: School Details -->
+                <div class="form-step hidden" id="step2">
+                    <h2 class="text-2xl font-bold text-dark mb-6">School Details</h2>
+                    <div class="grid grid-cols-1 gap-6">
+                        <div>
+                            <label for="schoolName" class="block text-sm font-medium text-gray-700">School Name</label>
+                            <input type="text" id="schoolName" name="schoolName" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                            <div class="error-message text-red-500 text-sm mt-1 hidden"></div>
+                        </div>
+                        <div>
+                            <label for="grade" class="block text-sm font-medium text-gray-700">Grade/Class</label>
+                            <select id="grade" name="grade" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                                <option value="">Select Grade</option>
+                                <option value="6">Grade 6</option>
+                                <option value="7">Grade 7</option>
+                                <option value="8">Grade 8</option>
+                                <option value="9">Grade 9</option>
+                                <option value="10">Grade 10</option>
+                                <option value="11">Grade 11</option>
+                                <option value="12">Grade 12</option>
+                            </select>
+                            <div class="error-message text-red-500 text-sm mt-1 hidden"></div>
+                        </div>
+                        <div>
+                            <label for="schoolAddress" class="block text-sm font-medium text-gray-700">School Address</label>
+                            <textarea id="schoolAddress" name="schoolAddress" required rows="3" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary"></textarea>
+                            <div class="error-message text-red-500 text-sm mt-1 hidden"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Event Selection -->
+                <div class="form-step hidden" id="step3">
+                    <h2 class="text-2xl font-bold text-dark mb-6">Event Selection</h2>
+                    <div class="space-y-4" id="eventSelection">
+                        <!-- Events will be dynamically populated here -->
+                    </div>
+                    <div class="error-message text-red-500 text-sm mt-1 hidden"></div>
+                </div>
+
+                <!-- Step 4: Payment -->
+                <div class="form-step hidden" id="step4">
+                    <h2 class="text-2xl font-bold text-dark mb-6">Payment Details</h2>
+                    <div class="mb-6">
+                        <div class="text-lg font-medium text-gray-900 mb-2">Total Amount: <span id="totalAmount" class="text-primary">৳0</span></div>
+                        <p class="text-gray-500 text-sm">Please select your payment method:</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="border rounded-lg p-4 cursor-pointer payment-method" data-method="bkash">
+                            <div class="flex items-center">
+                                <input type="radio" name="paymentMethod" value="bkash" class="h-4 w-4 text-primary">
+                                <label class="ml-2 block text-sm font-medium text-gray-700">bKash</label>
+                            </div>
+                        </div>
+                        <div class="border rounded-lg p-4 cursor-pointer payment-method" data-method="nagad">
+                            <div class="flex items-center">
+                                <input type="radio" name="paymentMethod" value="nagad" class="h-4 w-4 text-primary">
+                                <label class="ml-2 block text-sm font-medium text-gray-700">Nagad</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="paymentFields" class="hidden space-y-4">
+                        <div>
+                            <label for="phoneNumber" class="block text-sm font-medium text-gray-700">Mobile Number</label>
+                            <input type="tel" id="phoneNumber" name="phoneNumber" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                            <div class="error-message text-red-500 text-sm mt-1 hidden"></div>
+                        </div>
+                        <div>
+                            <label for="transactionId" class="block text-sm font-medium text-gray-700">Transaction ID</label>
+                            <input type="text" id="transactionId" name="transactionId" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                            <div class="error-message text-red-500 text-sm mt-1 hidden"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="flex justify-between pt-6">
+                    <button type="button" id="prevBtn" class="hidden px-6 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">Previous</button>
+                    <button type="button" id="nextBtn" class="ml-auto px-6 py-2 bg-primary border border-transparent rounded-md text-sm font-medium text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary">Next</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-full transition-transform duration-300 hidden">
+        Registration successful! Redirecting to dashboard...
+    </div>
+
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
+    
+    <script>
+        // Load the footer component
+        fetch('includes/footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-container').innerHTML = data;
+            });
+    </script>
+
+    <script>
+        // Load common scripts
+        document.addEventListener('DOMContentLoaded', function() {
+            const script = document.createElement('script');
+            script.src = 'includes/scripts.js';
+            document.body.appendChild(script);
+        });
+
+        // Mock olympiad data
+        const availableEvents = [
+            {
+                id: 1,
+                title: 'National Mathematics Olympiad',
+                subject: 'Mathematics',
+                grade: '9-10',
+                date: '2024-03-15',
+                fee: 500
+            },
+            {
+                id: 2,
+                title: 'Physics Challenge',
+                subject: 'Physics',
+                grade: '11-12',
+                date: '2024-03-22',
+                fee: 600
+            },
+            {
+                id: 3,
+                title: 'Junior Science Competition',
+                subject: 'General Science',
+                grade: '6-8',
+                date: '2024-04-05',
+                fee: 400
+            }
+        ];
+
+        // Form handling
+        let currentStep = 1;
+        const totalSteps = 4;
+        const form = document.getElementById('registrationForm');
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        let selectedEvents = [];
+
+        // Update step indicators
+        function updateStepIndicators() {
+            document.querySelectorAll('.step-indicator').forEach((indicator, index) => {
+                const step = index + 1;
+                const circle = indicator.querySelector('div:first-child');
+                const text = indicator.querySelector('div:last-child');
+
+                if (step < currentStep) {
+                    circle.classList.remove('bg-gray-300');
+                    circle.classList.add('bg-primary');
+                    text.classList.remove('text-gray-500');
+                    text.classList.add('text-primary');
+                } else if (step === currentStep) {
+                    circle.classList.remove('bg-gray-300');
+                    circle.classList.add('bg-primary');
+                    text.classList.remove('text-gray-500');
+                    text.classList.add('text-primary');
+                } else {
+                    circle.classList.remove('bg-primary');
+                    circle.classList.add('bg-gray-300');
+                    text.classList.remove('text-primary');
+                    text.classList.add('text-gray-500');
+                }
+            });
+        }
+
+        // Show/hide steps
+        function showStep(step) {
+            document.querySelectorAll('.form-step').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`step${step}`).classList.remove('hidden');
+
+            if (step === 1) {
+                prevBtn.classList.add('hidden');
+            } else {
+                prevBtn.classList.remove('hidden');
+            }
+
+            if (step === totalSteps) {
+                nextBtn.textContent = 'Submit';
+            } else {
+                nextBtn.textContent = 'Next';
+            }
+
+            updateStepIndicators();
+        }
+
+        // Validate current step
+        function validateStep(step) {
+            const currentStepElement = document.getElementById(`step${step}`);
+            const inputs = currentStepElement.querySelectorAll('input, select, textarea');
+            let isValid = true;
+
+            inputs.forEach(input => {
+                const errorMessage = input.nextElementSibling;
+                if (input.required && !input.value) {
+                    isValid = false;
+                    errorMessage.textContent = 'This field is required';
+                    errorMessage.classList.remove('hidden');
+                    input.classList.add('border-red-500');
+                } else if (input.type === 'email' && input.value && !isValidEmail(input.value)) {
+                    isValid = false;
+                    errorMessage.textContent = 'Please enter a valid email address';
+                    errorMessage.classList.remove('hidden');
+                    input.classList.add('border-red-500');
+                } else if (input.type === 'tel' && input.value && !isValidPhone(input.value)) {
+                    isValid = false;
+                    errorMessage.textContent = 'Please enter a valid phone number';
+                    errorMessage.classList.remove('hidden');
+                    input.classList.add('border-red-500');
+                } else {
+                    errorMessage.classList.add('hidden');
+                    input.classList.remove('border-red-500');
+                }
+            });
+
+            if (step === 3 && selectedEvents.length === 0) {
+                isValid = false;
+                const errorMessage = document.querySelector('#step3 .error-message');
+                errorMessage.textContent = 'Please select at least one event';
+                errorMessage.classList.remove('hidden');
+            }
+
+            return isValid;
+        }
+
+        // Validation helpers
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function isValidPhone(phone) {
+            return /^\+?[0-9]{10,}$/.test(phone);
+        }
+
+        // Populate events
+        function populateEvents() {
+            const eventSelection = document.getElementById('eventSelection');
+            const userGrade = document.getElementById('grade').value;
+
+            eventSelection.innerHTML = '';
+            availableEvents.forEach(event => {
+                const [minGrade, maxGrade] = event.grade.split('-').map(Number);
+                if (userGrade >= minGrade && userGrade <= maxGrade) {
+                    const eventDiv = document.createElement('div');
+                    eventDiv.className = 'flex items-center justify-between p-4 border rounded-lg';
+                    eventDiv.innerHTML = `
+                        <div class="flex items-center">
+                            <input type="checkbox" id="event${event.id}" value="${event.id}" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                            <label for="event${event.id}" class="ml-3">
+                                <div class="text-sm font-medium text-gray-900">${event.title}</div>
+                                <div class="text-sm text-gray-500">${event.subject} | ${event.date}</div>
+                            </label>
+                        </div>
+                        <div class="text-sm font-medium text-gray-900">৳${event.fee}</div>
+                    `;
+                    eventSelection.appendChild(eventDiv);
+
+                    const checkbox = eventDiv.querySelector(`#event${event.id}`);
+                    checkbox.addEventListener('change', function() {
+                        if (this.checked) {
+                            selectedEvents.push(event);
+                        } else {
+                            selectedEvents = selectedEvents.filter(e => e.id !== event.id);
+                        }
+                        updateTotalAmount();
+                    });
+                }
+            });
+        }
+
+        // Update total amount
+        function updateTotalAmount() {
+            const total = selectedEvents.reduce((sum, event) => sum + event.fee, 0);
+            document.getElementById('totalAmount').textContent = `৳${total}`;
+        }
+
+        // Handle payment method selection
+        document.querySelectorAll('.payment-method').forEach(method => {
+            method.addEventListener('click', function() {
+                const radio = this.querySelector('input[type="radio"]');
+                radio.checked = true;
+                document.getElementById('paymentFields').classList.remove('hidden');
+            });
+        });
+
+        // Navigation event listeners
+        nextBtn.addEventListener('click', function() {
+            if (validateStep(currentStep)) {
+                if (currentStep === totalSteps) {
+                    // Submit form
+                    const toast = document.getElementById('toast');
+                    toast.classList.remove('hidden', 'translate-y-full');
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 2000);
+                } else {
+                    currentStep++;
+                    showStep(currentStep);
+                    if (currentStep === 3) {
+                        populateEvents();
+                    }
+                }
+            }
+        });
+
+        prevBtn.addEventListener('click', function() {
+            if (currentStep > 1) {
+                currentStep--;
+                showStep(currentStep);
+            }
+        });
+
+        // Initialize form
+        showStep(1);
+
+        // Add input event listeners for real-time validation
+        document.querySelectorAll('input, select, textarea').forEach(input => {
+            input.addEventListener('input', function() {
+                const errorMessage = this.nextElementSibling;
+                if (this.required && !this.value) {
+                    errorMessage.textContent = 'This field is required';
+                    errorMessage.classList.remove('hidden');
+                    this.classList.add('border-red-500');
+                } else if (this.type === 'email' && this.value && !isValidEmail(this.value)) {
+                    errorMessage.textContent = 'Please enter a valid email address';
+                    errorMessage.classList.remove('hidden');
+                    this.classList.add('border-red-500');
+                } else if (this.type === 'tel' && this.value && !isValidPhone(this.value)) {
+                    errorMessage.textContent = 'Please enter a valid phone number';
+                    errorMessage.classList.remove('hidden');
+                    this.classList.add('border-red-500');
+                } else {
+                    errorMessage.classList.add('hidden');
+                    this.classList.remove('border-red-500');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olympiads - Student Olympiad BD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="includes/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#10b981',
+                        dark: '#111827'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-inter bg-gray-50">
+    <!-- Navigation -->
+    <div id="navbar-container"></div>
+    
+    <script>
+        // Load the navbar component
+        fetch('includes/navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar-container').innerHTML = data;
+                
+                // Highlight the current page in the navbar after it loads
+                setTimeout(() => {
+                    // For desktop menu
+                    const desktopLinks = document.querySelectorAll('.hidden.md\\:flex a');
+                    desktopLinks.forEach(link => {
+                        if (link.getAttribute('href') === 'olympiads.html') {
+                            link.classList.remove('text-dark', 'hover:text-primary');
+                            link.classList.add('text-primary');
+                        }
+                    });
+                    
+                    // For mobile menu
+                    const mobileLinks = document.querySelectorAll('#mobile-menu a');
+                    mobileLinks.forEach(link => {
+                        if (link.getAttribute('href') === 'olympiads.html') {
+                            link.classList.remove('text-dark', 'hover:text-primary');
+                            link.classList.add('text-primary');
+                        }
+                    });
+                }, 100);
+            });
+    </script>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-dark mb-4">Available Olympiads</h1>
+            <p class="text-gray-600">Browse and filter through our comprehensive list of academic olympiads.</p>
+        </div>
+
+        <!-- Search and Filter Section -->
+        <div class="bg-white rounded-lg shadow p-6 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="col-span-1 md:col-span-2">
+                    <input type="text" id="searchInput" placeholder="Search olympiads..." class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                </div>
+                <div>
+                    <select id="subjectFilter" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <option value="">All Subjects</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Biology">Biology</option>
+                        <option value="General Science">General Science</option>
+                    </select>
+                </div>
+                <div>
+                    <select id="gradeFilter" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <option value="">All Grades</option>
+                        <option value="6-8">Grade 6-8</option>
+                        <option value="9-10">Grade 9-10</option>
+                        <option value="11-12">Grade 11-12</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Olympiads Grid -->
+        <div id="olympiadsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Olympiad cards will be dynamically populated here -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+    
+    <script>
+        // Load the footer component
+        fetch('includes/footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-container').innerHTML = data;
+            });
+    </script>
+
+    <script>
+        // Load common scripts
+        document.addEventListener('DOMContentLoaded', function() {
+            const script = document.createElement('script');
+            script.src = 'includes/scripts.js';
+            document.body.appendChild(script);
+        });
+
+        // Mock olympiad data
+        const olympiads = [
+            {
+                title: 'National Mathematics Olympiad',
+                date: '2024-03-15',
+                subject: 'Mathematics',
+                grade: '9-10',
+                registrationDeadline: '2024-03-01',
+                description: 'A comprehensive mathematics competition covering algebra, geometry, and number theory.',
+                fee: 500,
+                venue: 'Dhaka Education Board',
+                duration: '3 hours'
+            },
+            {
+                title: 'Physics Challenge',
+                date: '2024-03-22',
+                subject: 'Physics',
+                grade: '11-12',
+                registrationDeadline: '2024-03-08',
+                description: 'Test your understanding of mechanics, thermodynamics, and modern physics.',
+                fee: 600,
+                venue: 'BUET Campus',
+                duration: '3 hours'
+            },
+            {
+                title: 'Junior Science Competition',
+                date: '2024-04-05',
+                subject: 'General Science',
+                grade: '6-8',
+                registrationDeadline: '2024-03-20',
+                description: 'An introductory science competition for junior students covering basic concepts.',
+                fee: 400,
+                venue: 'Ideal School and College',
+                duration: '2 hours'
+            },
+            {
+                title: 'Chemistry Excellence',
+                date: '2024-04-12',
+                subject: 'Chemistry',
+                grade: '11-12',
+                registrationDeadline: '2024-03-29',
+                description: 'Advanced chemistry competition focusing on organic and inorganic chemistry.',
+                fee: 600,
+                venue: 'Dhaka College',
+                duration: '3 hours'
+            },
+            {
+                title: 'Biology Explorer',
+                date: '2024-04-19',
+                subject: 'Biology',
+                grade: '9-10',
+                registrationDeadline: '2024-04-05',
+                description: 'Explore the fascinating world of biology through practical problems and theory.',
+                fee: 500,
+                venue: 'Notre Dame College',
+                duration: '2.5 hours'
+            },
+            {
+                title: 'Mathematics Junior',
+                date: '2024-04-26',
+                subject: 'Mathematics',
+                grade: '6-8',
+                registrationDeadline: '2024-04-12',
+                description: 'Basic mathematics competition for junior students.',
+                fee: 400,
+                venue: 'Viqarunnisa Noon School',
+                duration: '2 hours'
+            }
+        ];
+
+        // Function to create olympiad card
+        function createOlympiadCard(olympiad) {
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-lg shadow-lg p-6 transform transition duration-500 hover:scale-105';
+            card.innerHTML = `
+                <div class="text-primary font-bold text-xl mb-2">${olympiad.title}</div>
+                <p class="text-gray-600 mb-4">${olympiad.subject} | Grade ${olympiad.grade}</p>
+                <p class="text-gray-500 mb-4">${olympiad.description}</p>
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <div class="text-sm text-gray-500">Event Date</div>
+                        <div class="font-semibold">${new Date(olympiad.date).toLocaleDateString()}</div>
+                    </div>
+                    <div>
+                        <div class="text-sm text-gray-500">Registration Deadline</div>
+                        <div class="font-semibold">${new Date(olympiad.registrationDeadline).toLocaleDateString()}</div>
+                    </div>
+                    <div>
+                        <div class="text-sm text-gray-500">Fee</div>
+                        <div class="font-semibold">৳${olympiad.fee}</div>
+                    </div>
+                    <div>
+                        <div class="text-sm text-gray-500">Duration</div>
+                        <div class="font-semibold">${olympiad.duration}</div>
+                    </div>
+                </div>
+                <div class="flex justify-between items-center">
+                    <button class="bg-primary text-white py-2 px-4 rounded hover:bg-blue-700 transition duration-300">Register Now</button>
+                    <button class="favorite-btn text-gray-400 hover:text-yellow-500 transition duration-300" data-title="${olympiad.title}">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                        </svg>
+                    </button>
+                </div>
+            `;
+            return card;
+        }
+
+        // Function to filter olympiads
+        function filterOlympiads() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const subjectFilter = document.getElementById('subjectFilter').value;
+            const gradeFilter = document.getElementById('gradeFilter').value;
+
+            const filteredOlympiads = olympiads.filter(olympiad => {
+                const matchesSearch = olympiad.title.toLowerCase().includes(searchTerm) ||
+                                     olympiad.description.toLowerCase().includes(searchTerm);
+                const matchesSubject = !subjectFilter || olympiad.subject === subjectFilter;
+                const matchesGrade = !gradeFilter || olympiad.grade === gradeFilter;
+
+                return matchesSearch && matchesSubject && matchesGrade;
+            });
+
+            const grid = document.getElementById('olympiadsGrid');
+            grid.innerHTML = '';
+            filteredOlympiads.forEach(olympiad => {
+                grid.appendChild(createOlympiadCard(olympiad));
+            });
+
+            // Reinitialize favorite buttons
+            initializeFavoriteButtons();
+        }
+
+        // Initialize favorite functionality
+        function initializeFavoriteButtons() {
+            const favoriteButtons = document.querySelectorAll('.favorite-btn');
+            const favorites = JSON.parse(localStorage.getItem('favoriteOlympiads') || '[]');
+
+            favoriteButtons.forEach(button => {
+                const olympiadTitle = button.dataset.title;
+                if (favorites.includes(olympiadTitle)) {
+                    button.classList.add('text-yellow-500');
+                }
+
+                button.addEventListener('click', function() {
+                    const favorites = JSON.parse(localStorage.getItem('favoriteOlympiads') || '[]');
+                    const index = favorites.indexOf(olympiadTitle);
+
+                    if (index === -1) {
+                        favorites.push(olympiadTitle);
+                        button.classList.add('text-yellow-500');
+                    } else {
+                        favorites.splice(index, 1);
+                        button.classList.remove('text-yellow-500');
+                    }
+
+                    localStorage.setItem('favoriteOlympiads', JSON.stringify(favorites));
+                });
+            });
+        }
+
+        // Add event listeners
+        document.getElementById('searchInput').addEventListener('input', filterOlympiads);
+        document.getElementById('subjectFilter').addEventListener('change', filterOlympiads);
+        document.getElementById('gradeFilter').addEventListener('change', filterOlympiads);
+
+        // Initial load
+        filterOlympiads();
+    </script>
+</body>
+</html>

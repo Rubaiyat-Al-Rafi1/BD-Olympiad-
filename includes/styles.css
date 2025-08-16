@@ -1,0 +1,81 @@
+/* Custom CSS styles to complement Tailwind CSS */
+
+:root {
+    --primary-color: #4F46E5; /* Indigo-600 */
+    --primary-dark: #4338CA; /* Indigo-700 */
+    --secondary-color: #10B981; /* Emerald-500 */
+    --dark-color: #1F2937; /* Gray-800 */
+    --light-color: #F9FAFB; /* Gray-50 */
+}
+
+/* Custom classes */
+.text-primary {
+    color: var(--primary-color);
+}
+
+.text-secondary {
+    color: var(--secondary-color);
+}
+
+.text-dark {
+    color: var(--dark-color);
+}
+
+.bg-primary {
+    background-color: var(--primary-color);
+}
+
+.bg-secondary {
+    background-color: var(--secondary-color);
+}
+
+.bg-dark {
+    background-color: var(--dark-color);
+}
+
+.bg-light {
+    background-color: var(--light-color);
+}
+
+.hover\:text-primary:hover {
+    color: var(--primary-color);
+}
+
+.hover\:bg-primary:hover {
+    background-color: var(--primary-color);
+}
+
+.focus\:ring-primary:focus {
+    --tw-ring-color: var(--primary-color);
+}
+
+/* Hero section gradient */
+.hero-gradient {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+}
+
+/* Card hover effects */
+.card-hover {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Testimonial card styles */
+.testimonial-card {
+    transition: opacity 0.5s ease;
+}
+
+/* Animation for counters */
+.counter-animation {
+    transition: all 0.5s ease;
+}
+
+/* Form input focus styles */
+.form-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Student Olympiad BD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../includes/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#10b981',
+                        dark: '#111827'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-inter bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex">
+                    <div class="flex-shrink-0 flex items-center">
+                        <span class="text-2xl font-bold text-primary">Admin Dashboard</span>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <span class="text-dark mr-4">Welcome, Admin</span>
+                    <button id="logoutBtn" class="bg-red-500 text-white hover:bg-red-600 px-4 py-2 rounded-md text-sm font-medium">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Stats Overview -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 bg-blue-100 rounded-md p-3">
+                        <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                        </svg>
+                    </div>
+                    <div class="ml-4">
+                        <h2 class="text-xl font-bold text-dark" id="totalParticipants">0</h2>
+                        <p class="text-gray-500">Total Participants</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 bg-green-100 rounded-md p-3">
+                        <svg class="h-6 w-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                        </svg>
+                    </div>
+                    <div class="ml-4">
+                        <h2 class="text-xl font-bold text-dark" id="activeEvents">0</h2>
+                        <p class="text-gray-500">Active Events</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow-lg p-6">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 bg-yellow-100 rounded-md p-3">
+                        <svg class="h-6 w-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div class="ml-4">
+                        <h2 class="text-xl font-bold text-dark" id="totalRevenue">৳0</h2>
+                        <p class="text-gray-500">Total Revenue</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-xl font-bold text-dark mb-4">Quick Actions</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <button id="createEventBtn" class="flex items-center justify-center px-4 py-2 bg-primary text-white rounded-md hover:bg-blue-700 transition duration-300">
+                    <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                    </svg>
+                    Create Event
+                </button>
+                <button id="importParticipantsBtn" class="flex items-center justify-center px-4 py-2 bg-secondary text-white rounded-md hover:bg-green-600 transition duration-300">
+                    <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                    </svg>
+                    Import Participants
+                </button>
+                <button id="exportDataBtn" class="flex items-center justify-center px-4 py-2 bg-yellow-500 text-white rounded-md hover:bg-yellow-600 transition duration-300">
+                    <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l4-4m0 0l-4-4m4 4H8" />
+                    </svg>
+                    Export Data
+                </button>
+                <button id="generateReportBtn" class="flex items-center justify-center px-4 py-2 bg-purple-500 text-white rounded-md hover:bg-purple-600 transition duration-300">
+                    <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    Generate Report
+                </button>
+            </div>
+        </div>
+
+        <!-- Event Management -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold text-dark">Event Management</h2>
+                <div class="flex space-x-2">
+                    <input type="text" id="eventSearch" placeholder="Search events..." class="px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    <select id="eventFilter" class="px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <option value="all">All Status</option>
+                        <option value="upcoming">Upcoming</option>
+                        <option value="ongoing">Ongoing</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Event Name</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Participants</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200" id="eventsList">
+                        <!-- Events will be dynamically populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Participant Management -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold text-dark">Participant Management</h2>
+                <div class="flex space-x-2">
+                    <input type="text" id="participantSearch" placeholder="Search participants..." class="px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                    <button id="bulkActionBtn" class="px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600 transition duration-300">Bulk Actions</button>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                <input type="checkbox" id="selectAllParticipants" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                            </th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">School</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Events</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200" id="participantsList">
+                        <!-- Participants will be dynamically populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Event Modal -->
+    <div id="createEventModal" class="fixed inset-0 bg-gray-500 bg-opacity-75 hidden">
+        <div class="flex items-center justify-center min-h-screen">
+            <div class="bg-white rounded-lg shadow-xl p-6 max-w-md w-full mx-4">
+                <h3 class="text-lg font-bold text-dark mb-4">Create New Event</h3>
+                <form id="createEventForm" class="space-y-4">
+                    <div>
+                        <label for="eventTitle" class="block text-sm font-medium text-gray-700">Event Title</label>
+                        <input type="text" id="eventTitle" name="title" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                    </div>
+                    <div>
+                        <label for="eventDate" class="block text-sm font-medium text-gray-700">Event Date</label>
+                        <input type="date" id="eventDate" name="date" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                    </div>
+                    <div>
+                        <label for="eventGrade" class="block text-sm font-medium text-gray-700">Grade Level</label>
+                        <select id="eventGrade" name="grade" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                            <option value="6-8">Grade 6-8</option>
+                            <option value="9-10">Grade 9-10</option>
+                            <option value="11-12">Grade 11-12</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="eventFee" class="block text-sm font-medium text-gray-700">Registration Fee (৳)</label>
+                        <input type="number" id="eventFee" name="fee" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                    </div>
+                    <div class="flex justify-end space-x-3 mt-6">
+                        <button type="button" id="cancelEventBtn" class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">Cancel</button>
+                        <button type="submit" class="px-4 py-2 bg-primary border border-transparent rounded-md text-sm font-medium text-white hover:bg-blue-700">Create Event</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Participants Modal -->
+    <div id="importModal" class="fixed inset-0 bg-gray-500 bg-opacity-75 hidden">
+        <div class="flex items-center justify-center min-h-screen">
+            <div class="bg-white rounded-lg shadow-xl p-6 max-w-md w-full mx-4">
+                <h3 class="text-lg font-bold text-dark mb-4">Import Participants</h3>
+                <div class="space-y-4">
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                        <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                        </svg>
+                        <p class="mt-1 text-sm text-gray-600">Drag and drop your CSV file here, or click to browse</p>
+                        <input type="file" id="fileInput" accept=".csv" class="hidden">
+                        <button type="button" id="browseBtn" class="mt-2 px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200">Browse Files</button>
+                    </div>
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" id="cancelImportBtn" class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">Cancel</button>
+                        <button type="button" id="importBtn" class="px-4 py-2 bg-primary border border-transparent rounded-md text-sm font-medium text-white hover:bg-blue-700" disabled>Import</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bulk Actions Modal -->
+    <div id="bulkActionModal" class="fixed inset-0 bg-gray-500 bg-opacity-75 hidden">
+        <div class="flex items-center justify-center min-h-screen">
+            <div class="bg-white rounded-lg shadow-xl p-6 max-w-md w-full mx-4">
+                <h3 class="text-lg font-bold text-dark mb-4">Bulk Actions</h3>
+                <div class="space-y-4">
+                    <button class="w-full px-4 py-2 text-left hover:bg-gray-100 rounded-md" onclick="bulkAction('approve')">Approve Selected</button>
+                    <button class="w-full px-4 py-2 text-left hover:bg-gray-100 rounded-md" onclick="bulkAction('reject')">Reject Selected</button>
+                    <button class="w-full px-4 py-2 text-left hover:bg-gray-100 rounded-md" onclick="bulkAction('delete')">Delete Selected</button>
+                    <button class="w-full px-4 py-2 text-left hover:bg-gray-100 rounded-md" onclick="bulkAction('export')">Export Selected</button>
+                </div>
+                <div class="mt-6">
+                    <button type="button" id="closeBulkActionBtn" class="w-full px-4 py-2 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-full transition-transform duration-300 hidden"></div>
+    
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
+
+    <script>
+        // Load common scripts
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('../includes/scripts.js')
+                .then(response => response.text())
+                .then(data => {
+                    const scriptElement = document.createElement('script');
+                    scriptElement.textContent = data;
+                    document.body.appendChild(scriptElement);
+                });
+        });
+        
+        // Load the footer component
+        fetch('../includes/footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-container').innerHTML = data;
+            });
+    </script>
+
+    <script>
+        // Mock data
+        const events = [
+            {
+                id: 1,
+                title: 'National Mathematics Olympiad',
+                date: '2024-03-15',
+                participants: 150,
+                status: 'upcoming'
+            },
+            {
+                id: 2,
+                title: 'Physics Challenge',
+                date: '2024-03-22',
+                participants: 120,
+                status: 'upcoming'
+            },
+            {
+                id: 3,
+                title: 'Chemistry Excellence 2023',
+                date: '2023-11-15',
+                participants: 200,
+                status: 'completed'
+            }
+        ];
+
+        const participants = [
+            {
+                id: 1,
+                name: 'Sarah Rahman',
+                email: 'sarah@example.com',
+                school: 'Ideal School',
+                events: ['National Mathematics Olympiad'],
+                status: 'approved'
+            },
+            {
+                id: 2,
+                name: 'Md. Karim',
+                email: 'karim@example.com',
+                school: 'Dhaka College',
+                events: ['Physics Challenge'],
+                status: 'pending'
+            },
+            {
+                id: 3,
+                name: 'Fatima Ahmed',
+                email: 'fatima@example.com',
+                school: 'Viqarunnisa Noon School',
+                events: ['Chemistry Excellence 2023'],
+                status: 'approved'
+            }
+        ];
+
+        // Initialize dashboard
+        function initializeDashboard() {
+            // Update stats
+            document.getElementById('totalParticipants').textContent = participants.length;
+            document.getElementById('activeEvents').textContent = events.filter(e => e.status !== 'completed').length;
+            document.getElementById('totalRevenue').textContent = '৳' + calculateTotalRevenue();
+
+            // Populate events table
+            populateEventsTable();
+
+            // Populate participants table
+            populateParticipantsTable();
+        }
+
+        function calculateTotalRevenue() {
+            return events.reduce((total, event) => total + (event.participants * 500), 0);
+        }
+
+        // Populate events table
+        function populateEventsTable() {
+            const container = document.getElementById('eventsList');
+            container.innerHTML = events.map(event => `
+                <tr>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${event.title}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${event.date}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${event.participants}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${getStatusClass(event.status)}">
+                            ${event.status.charAt(0).toUpperCase() + event.status.slice(1)}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <button class="text-primary hover:text-blue-700 mr-2" onclick="editEvent(${event.id})">Edit</button>
+                        <button class="text-red-500 hover:text-red-700" onclick="deleteEvent(${event.id})">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function getStatusClass(status) {
+            switch (status) {
+                case 'upcoming':
+                    return 'bg-yellow-100 text-yellow-800';
+                case 'ongoing':
+                    return 'bg-green-100 text-green-800';
+                case 'completed':
+                    return 'bg-gray-100 text-gray-800';
+                default:
+                    return 'bg-gray-100 text-gray-800';
+            }
+        }
+
+        // Populate participants table
+        function populateParticipantsTable() {
+            const container = document.getElementById('participantsList');
+            container.innerHTML = participants.map(participant => `
+                <tr>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <input type="checkbox" class="participant-checkbox h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${participant.name}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${participant.email}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${participant.school}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${participant.events.join(', ')}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${participant.status === 'approved' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}">
+                            ${participant.status.charAt(0).toUpperCase() + participant.status.slice(1)}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <button class="text-primary hover:text-blue-700 mr-2" onclick="editParticipant(${participant.id})">Edit</button>
+                        <button class="text-red-500 hover:text-red-700" onclick="deleteParticipant(${participant.id})">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Modal handling
+        const createEventModal = document.getElementById('createEventModal');
+        const importModal = document.getElementById('importModal');
+        const bulkActionModal = document.getElementById('bulkActionModal');
+
+        document.getElementById('createEventBtn').addEventListener('click', () => {
+            createEventModal.classList.remove('hidden');
+        });
+
+        document.getElementById('cancelEventBtn').addEventListener('click', () => {
+            createEventModal.classList.add('hidden');
+        });
+
+        document.getElementById('importParticipantsBtn').addEventListener('click', () => {
+            importModal.classList.remove('hidden');
+        });
+
+        document.getElementById('cancelImportBtn').addEventListener('click', () => {
+            importModal.classList.add('hidden');
+        });
+
+        document.getElementById('bulkActionBtn').addEventListener('click', () => {
+            bulkActionModal.classList.remove('hidden');
+        });
+
+        document.getElementById('closeBulkActionBtn').addEventListener('click', () => {
+            bulkActionModal.classList.add('hidden');
+        });
+
+        // File input handling
+        document.getElementById('browseBtn').addEventListener('click', () => {
+            document.getElementById('fileInput').click();
+        });
+
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                document.getElementById('importBtn').disabled = false;
+            }
+        });
+
+        // Select all participants
+        document.getElementById('selectAllParticipants').addEventListener('change', function() {
+            const checkboxes = document.querySelectorAll('.participant-checkbox');
+            checkboxes.forEach(checkbox => checkbox.checked = this.checked);
+        });
+
+        // Search functionality
+        document.getElementById('eventSearch').addEventListener('input', function() {
+            // Implement event search
+        });
+
+        document.getElementById('participantSearch').addEventListener('input', function() {
+            // Implement participant search
+        });
+
+        // Bulk actions
+        function bulkAction(action) {
+            const selectedParticipants = document.querySelectorAll('.participant-checkbox:checked');
+            if (selectedParticipants.length === 0) {
+                showToast('Please select participants first', true);
+                return;
+            }
+
+            let message = '';
+            switch (action) {
+                case 'approve':
+                    message = 'Selected participants approved successfully';
+                    break;
+                case 'reject':
+                    message = 'Selected participants rejected successfully';
+                    break;
+                case 'delete':
+                    message = 'Selected participants deleted successfully';
+                    break;
+                case 'export':
+                    message = 'Participant data exported successfully';
+                    break;
+            }
+
+            showToast(message);
+            bulkActionModal.classList.add('hidden');
+        }
+
+        // Event form handling
+        document.getElementById('createEventForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const newEvent = {
+                id: events.length + 1,
+                title: formData.get('title'),
+                date: formData.get('date'),
+                participants: 0,
+                status: 'upcoming'
+            };
+            events.push(newEvent);
+            populateEventsTable();
+            createEventModal.classList.add('hidden');
+            showToast('Event created successfully');
+            this.reset();
+        });
+
+        // Event actions
+        function editEvent(id) {
+            showToast('Event editing feature coming soon');
+        }
+
+        function deleteEvent(id) {
+            const index = events.findIndex(e => e.id === id);
+            if (index !== -1) {
+                events.splice(index, 1);
+                populateEventsTable();
+                showToast('Event deleted successfully');
+            }
+        }
+
+        // Participant actions
+        function editParticipant(id) {
+            showToast('Participant editing feature coming soon');
+        }
+
+        function deleteParticipant(id) {
+            const index = participants.findIndex(p => p.id === id);
+            if (index !== -1) {
+                participants.splice(index, 1);
+                populateParticipantsTable();
+                showToast('Participant deleted successfully');
+            }
+        }
+
+        // Toast notification
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('hidden', 'bg-green-500', 'bg-red-500');
+            toast.classList.add(isError ? 'bg-red-500' : 'bg-green-500');
+            toast.style.transform = 'translateY(0)';
+
+            setTimeout(() => {
+                toast.style.transform = 'translateY(100%)';
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 3000);
+        }
+
+        // Logout handling
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('adminLoggedIn');
+            window.location.href = 'login.html';
+        });
+
+        // Check authentication
+        if (!localStorage.getItem('adminLoggedIn')) {
+            window.location.href = 'login.html';
+        }
+
+        // Initialize dashboard on load
+        initializeDashboard();
+    </script>
+</body>
+</html>

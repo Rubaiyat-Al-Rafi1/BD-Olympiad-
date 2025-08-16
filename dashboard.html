@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Student Olympiad BD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="includes/styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#10b981',
+                        dark: '#111827'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-inter bg-gray-50">
+    <!-- Navigation Container -->
+    <div id="navbar-container"></div>
+    
+    <script>
+        // Load the navbar component
+        fetch('includes/navbar.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('navbar-container').innerHTML = data;
+                
+                // Highlight current page in navbar after it loads
+                setTimeout(() => {
+                    // Update desktop menu
+                    const desktopLinks = document.querySelectorAll('.hidden.md\\:flex a');
+                    desktopLinks.forEach(link => {
+                        if (link.textContent.trim() === 'Dashboard') {
+                            link.classList.remove('text-dark', 'hover:text-primary');
+                            link.classList.add('text-primary');
+                        }
+                    });
+                    
+                    // Update mobile menu
+                    const mobileLinks = document.querySelectorAll('#mobile-menu a');
+                    mobileLinks.forEach(link => {
+                        if (link.textContent.trim() === 'Dashboard') {
+                            link.classList.remove('text-dark', 'hover:text-primary');
+                            link.classList.add('text-primary');
+                        }
+                    });
+                    
+                    // Add logout button to desktop menu
+                    const desktopMenu = document.querySelector('.hidden.md\\:flex');
+                    if (desktopMenu) {
+                        const logoutBtn = document.createElement('button');
+                        logoutBtn.id = 'logoutBtn';
+                        logoutBtn.className = 'bg-red-500 text-white hover:bg-red-600 px-4 py-2 rounded-md text-sm font-medium';
+                        logoutBtn.textContent = 'Logout';
+                        desktopMenu.appendChild(logoutBtn);
+                        
+                        // Add logout functionality
+                        logoutBtn.addEventListener('click', function() {
+                            localStorage.removeItem('userLoggedIn');
+                            localStorage.removeItem('userEmail');
+                            localStorage.removeItem('userName');
+                            window.location.href = 'login.html';
+                        });
+                    }
+                }, 100);
+            });
+        <!-- Mobile menu is now handled by navbar.html -->
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Profile Section -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-dark">Profile Information</h2>
+                <button id="editProfileBtn" class="text-primary hover:text-blue-700 font-medium">Edit Profile</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-sm font-medium text-gray-500">Full Name</h3>
+                    <p class="mt-1 text-lg text-dark" id="profileName"></p>
+                </div>
+                <div>
+                    <h3 class="text-sm font-medium text-gray-500">Email</h3>
+                    <p class="mt-1 text-lg text-dark" id="profileEmail"></p>
+                </div>
+                <div>
+                    <h3 class="text-sm font-medium text-gray-500">Phone</h3>
+                    <p class="mt-1 text-lg text-dark" id="profilePhone"></p>
+                </div>
+                <div>
+                    <h3 class="text-sm font-medium text-gray-500">Member Since</h3>
+                    <p class="mt-1 text-lg text-dark" id="profileCreatedAt"></p>
+                </div>
+                </div>
+                <div>
+                    <h3 class="text-sm font-medium text-gray-500">Email</h3>
+                    <p class="mt-1 text-lg text-dark" id="profileEmail">john.doe@example.com</p>
+                </div>
+                <div>
+                    <h3 class="text-sm font-medium text-gray-500">Phone</h3>
+                    <p class="mt-1 text-lg text-dark" id="profilePhone">+880 1234567890</p>
+                </div>
+                <div>
+                    <h3 class="text-sm font-medium text-gray-500">School</h3>
+                    <p class="mt-1 text-lg text-dark" id="profileSchool">Example School</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registered Olympiads -->
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-bold text-dark mb-6">Registered Olympiads</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Olympiad</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200" id="registeredOlympiads">
+                        <!-- Dynamically populated -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Results History -->
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-2xl font-bold text-dark mb-6">Results History</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Olympiad</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Score</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Rank</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Certificate</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200" id="resultsHistory">
+                        <!-- Dynamically populated -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="fixed inset-0 bg-gray-500 bg-opacity-75 hidden">
+        <div class="flex items-center justify-center min-h-screen">
+            <div class="bg-white rounded-lg shadow-xl p-6 max-w-md w-full mx-4">
+                <h3 class="text-lg font-bold text-dark mb-4">Edit Profile</h3>
+                <form id="editProfileForm" class="space-y-4">
+                    <div>
+                        <label for="editName" class="block text-sm font-medium text-gray-700">Full Name</label>
+                        <input type="text" id="editName" name="name" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                    </div>
+                    <div>
+                        <label for="editEmail" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" id="editEmail" name="email" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                    </div>
+                    <div>
+                        <label for="editPhone" class="block text-sm font-medium text-gray-700">Phone</label>
+                        <input type="tel" id="editPhone" name="phone" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                    </div>
+                    <div>
+                        <label for="editSchool" class="block text-sm font-medium text-gray-700">School</label>
+                        <input type="text" id="editSchool" name="school" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary">
+                    </div>
+                    <div class="flex justify-end space-x-3 mt-6">
+                        <button type="button" id="cancelEditBtn" class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50">Cancel</button>
+                        <button type="submit" class="px-4 py-2 bg-primary border border-transparent rounded-md text-sm font-medium text-white hover:bg-blue-700">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg transform translate-y-full transition-transform duration-300 hidden"></div>
+
+    <!-- Footer Container -->
+    <div id="footer-container"></div>
+
+    <script>
+        // Load common scripts
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('includes/scripts.js')
+                .then(response => response.text())
+                .then(data => {
+                    const scriptElement = document.createElement('script');
+                    scriptElement.textContent = data;
+                    document.body.appendChild(scriptElement);
+                });
+        });
+        
+        // Load the footer component
+        fetch('includes/footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-container').innerHTML = data;
+            });
+            
+        // Check if user is logged in
+        if (!localStorage.getItem('userEmail')) {
+            window.location.href = 'login.html';
+        }
+
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-button').addEventListener('click', function() {
+            document.querySelector('#mobile-menu').classList.toggle('hidden');
+        });
+
+        // Fetch user data from server
+        fetch('/api/user-dashboard')
+            .then(response => response.json())
+            .then(data => {
+                const userData = data.userData;
+                const registeredOlympiads = data.registeredOlympiads;
+                const resultsHistory = data.resultsHistory;
+
+                // Update UI with fetched data
+                populateProfile(userData);
+                populateRegisteredOlympiads(registeredOlympiads);
+                populateResultsHistory(resultsHistory);
+            })
+            .catch(error => {
+                console.error('Error fetching dashboard data:', error);
+                showToast('Failed to load dashboard data', true);
+            });
+
+        // Populate profile information
+        function populateProfile() {
+            document.getElementById('profileName').textContent = userData.name;
+            document.getElementById('profileEmail').textContent = userData.email;
+            document.getElementById('profilePhone').textContent = userData.phone;
+            document.getElementById('profileSchool').textContent = userData.school;
+        }
+
+        // Populate registered olympiads
+        function populateRegisteredOlympiads() {
+            const container = document.getElementById('registeredOlympiads');
+            container.innerHTML = registeredOlympiads.map(olympiad => `
+                <tr>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${olympiad.title}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${olympiad.date}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${olympiad.status === 'Upcoming' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}">
+                            ${olympiad.status}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        ${olympiad.status === 'Payment Pending' ? 
+                            '<button class="text-primary hover:text-blue-700">Complete Payment</button>' :
+                            '<button class="text-gray-600 hover:text-gray-900">View Details</button>'
+                        }
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Populate results history
+        function populateResultsHistory() {
+            const container = document.getElementById('resultsHistory');
+            container.innerHTML = resultsHistory.map(result => `
+                <tr>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${result.title}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${result.date}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${result.score}%</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${result.rank}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        <button class="text-primary hover:text-blue-700" onclick="downloadCertificate('${result.title}')">Download</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Handle profile editing
+        const editProfileModal = document.getElementById('editProfileModal');
+        const editProfileBtn = document.getElementById('editProfileBtn');
+        const cancelEditBtn = document.getElementById('cancelEditBtn');
+        const editProfileForm = document.getElementById('editProfileForm');
+
+        editProfileBtn.addEventListener('click', function() {
+            document.getElementById('editName').value = userData.name;
+            document.getElementById('editEmail').value = userData.email;
+            document.getElementById('editPhone').value = userData.phone;
+            document.getElementById('editSchool').value = userData.school;
+            editProfileModal.classList.remove('hidden');
+        });
+
+        cancelEditBtn.addEventListener('click', function() {
+            editProfileModal.classList.add('hidden');
+        });
+
+        editProfileForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            userData.name = document.getElementById('editName').value;
+            userData.email = document.getElementById('editEmail').value;
+            userData.phone = document.getElementById('editPhone').value;
+            userData.school = document.getElementById('editSchool').value;
+            
+            populateProfile();
+            editProfileModal.classList.add('hidden');
+            showToast('Profile updated successfully!');
+        });
+
+        // Handle certificate download
+        function downloadCertificate(olympiadTitle) {
+            showToast('Downloading certificate for ' + olympiadTitle);
+            // In a real application, this would trigger the actual download
+        }
+
+        // Handle logout
+        function handleLogout() {
+            showToast('Logging out...');
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1000);
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+        document.getElementById('mobileLogoutBtn').addEventListener('click', handleLogout);
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('hidden', 'translate-y-full');
+            setTimeout(() => {
+                toast.classList.add('translate-y-full');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 300);
+            }, 3000);
+        }
+
+        // Initialize dashboard
+        populateProfile();
+        populateRegisteredOlympiads();
+        populateResultsHistory();
+    </script>
+</body>
+</html>

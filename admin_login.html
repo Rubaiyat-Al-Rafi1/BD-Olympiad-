@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Student Olympiad BD</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .toast {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 9999;
+            transition: transform 0.3s ease-out;
+            transform: translateX(150%);
+        }
+        .toast.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <!-- Toast Notification -->
+    <div id="toast" class="toast bg-white shadow-lg rounded-lg p-4 max-w-md flex items-center space-x-4">
+        <div id="toastIcon" class="flex-shrink-0 w-6 h-6 text-green-500">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+        </div>
+        <div id="toastMessage" class="text-sm font-medium text-gray-900"></div>
+        <button onclick="hideToast()" class="flex-shrink-0 ml-auto text-gray-400 hover:text-gray-500">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="bg-gradient-to-r from-blue-800 to-indigo-900 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                    <span class="text-xl font-bold">Student Olympiad BD</span>
+                </a>
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="index.html" class="hover:text-blue-200 transition duration-300">Home</a>
+                    <a href="olympiads.html" class="hover:text-blue-200 transition duration-300">Olympiads</a>
+                    <a href="register.html" class="hover:text-blue-200 transition duration-300">Register</a>
+                    <a href="login.html" class="hover:text-blue-200 transition duration-300">Login</a>
+                    <a href="signup.html" class="hover:text-blue-200 transition duration-300">Sign Up</a>
+                </div>
+                <button id="mobileMenuButton" class="md:hidden text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden hidden bg-indigo-900 pb-4 px-4">
+            <a href="index.html" class="block py-2 hover:text-blue-200 transition duration-300">Home</a>
+            <a href="olympiads.html" class="block py-2 hover:text-blue-200 transition duration-300">Olympiads</a>
+            <a href="register.html" class="block py-2 hover:text-blue-200 transition duration-300">Register</a>
+            <a href="login.html" class="block py-2 hover:text-blue-200 transition duration-300">Login</a>
+            <a href="signup.html" class="block py-2 hover:text-blue-200 transition duration-300">Sign Up</a>
+        </div>
+    </nav>
+
+    <!-- Admin Login Form Section -->
+    <section class="py-12 px-4" style="background-image: url('https://images.unsplash.com/photo-1588072432836-e10032774350?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'); background-size: cover; background-position: center;">
+        <div class="container mx-auto max-w-md bg-white rounded-lg shadow-xl overflow-hidden">
+            <div class="bg-gradient-to-r from-blue-800 to-indigo-900 p-4 text-white text-center">
+                <h2 class="text-2xl font-bold">Admin Login</h2>
+                <p class="text-blue-200">Access the administration panel</p>
+            </div>
+            <form id="adminLoginForm" class="p-6 space-y-6">
+                <div>
+                    <label for="adminEmail" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"></path>
+                            </svg>
+                        </div>
+                        <input id="adminEmail" type="email" class="pl-10 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm py-2 px-3 border" placeholder="admin@example.com" required>
+                    </div>
+                    <p id="adminEmailError" class="mt-1 text-sm text-red-600 hidden">Please enter a valid email address</p>
+                </div>
+                
+                <div>
+                    <label for="adminPassword" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                            </svg>
+                        </div>
+                        <input id="adminPassword" type="password" class="pl-10 block w-full border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm py-2 px-3 border" placeholder="••••••••" required>
+                        <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
+                            <button type="button" id="toggleAdminPassword" class="text-gray-400 hover:text-gray-500 focus:outline-none">
+                                <svg id="adminPasswordEyeIcon" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <p id="adminPasswordError" class="mt-1 text-sm text-red-600 hidden">Password must be at least 6 characters</p>
+                </div>
+                
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <input id="adminRememberMe" type="checkbox" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                        <label for="adminRememberMe" class="ml-2 block text-sm text-gray-700">Remember me</label>
+                    </div>
+                    <a href="#" class="text-sm font-medium text-indigo-600 hover:text-indigo-500">Forgot your password?</a>
+                </div>
+                
+                <div>
+                    <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition duration-300">
+                        Sign in to Admin Panel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- About Section -->
+                <div class="md:col-span-1">
+                    <h3 class="text-xl font-bold mb-4">Student Olympiad BD</h3>
+                    <p class="text-gray-400">Empowering students through academic competitions and fostering excellence in education across Bangladesh.</p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="md:col-span-1">
+                    <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition duration-300">Home</a></li>
+                        <li><a href="olympiads.html" class="text-gray-400 hover:text-white transition duration-300">Olympiads</a></li>
+                        <li><a href="register.html" class="text-gray-400 hover:text-white transition duration-300">Register</a></li>
+                        <li><a href="login.html" class="text-gray-400 hover:text-white transition duration-300">Login</a></li>
+                        <li><a href="signup.html" class="text-gray-400 hover:text-white transition duration-300">Sign Up</a></li>
+                        <li><a href="admin_login.html" class="text-gray-400 hover:text-white transition duration-300">Admin Login</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="md:col-span-1">
+                    <h3 class="text-xl font-bold mb-4">Contact Us</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start space-x-2">
+                            <svg class="w-5 h-5 text-gray-400 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <span class="text-gray-400">123 Education Street, Dhaka, Bangladesh</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <svg class="w-5 h-5 text-gray-400 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                            <span class="text-gray-400">info@olympiadbd.edu</span>
+                        </li>
+                        <li class="flex items-start space-x-2">
+                            <svg class="w-5 h-5 text-gray-400 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                            <span class="text-gray-400">+880 1234 567890</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Social Media -->
+                <div class="md:col-span-1">
+                    <h3 class="text-xl font-bold mb-4">Follow Us</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i class="fab fa-linkedin-in text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>&copy; 2023 Student Olympiad BD. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Toast notification functions
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+            
+            toastMessage.textContent = message;
+            
+            if (isError) {
+                toastIcon.innerHTML = `
+                    <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                `;
+            } else {
+                toastIcon.innerHTML = `
+                    <svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                `;
+            }
+            
+            toast.classList.add('show');
+            
+            // Auto hide after 3 seconds
+            setTimeout(hideToast, 3000);
+        }
+        
+        function hideToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('show');
+        }
+        
+        // Password visibility toggle
+        const toggleAdminPassword = document.getElementById('toggleAdminPassword');
+        const adminPasswordInput = document.getElementById('adminPassword');
+        const adminPasswordEyeIcon = document.getElementById('adminPasswordEyeIcon');
+        
+        toggleAdminPassword.addEventListener('click', () => {
+            if (adminPasswordInput.type === 'password') {
+                adminPasswordInput.type = 'text';
+                adminPasswordEyeIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
+                `;
+            } else {
+                adminPasswordInput.type = 'password';
+                adminPasswordEyeIcon.innerHTML = `
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                `;
+            }
+        });
+        
+        // Form elements
+        const adminLoginForm = document.getElementById('adminLoginForm');
+        const adminEmailInput = document.getElementById('adminEmail');
+        // adminPasswordInput is already defined above
+        const adminEmailError = document.getElementById('adminEmailError');
+        const adminPasswordError = document.getElementById('adminPasswordError');
+        const adminRememberMeCheckbox = document.getElementById('adminRememberMe');
+        
+        // Check if admin is already logged in
+        if (localStorage.getItem('adminLoggedIn') === 'true') {
+            window.location.href = 'admin_dashboard.html';
+        }
+        
+        // Form submission
+        adminLoginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate inputs
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            let isValid = true;
+            
+            if (!emailRegex.test(adminEmailInput.value)) {
+                adminEmailError.classList.remove('hidden');
+                isValid = false;
+            } else {
+                adminEmailError.classList.add('hidden');
+            }
+            
+            if (adminPasswordInput.value.length < 6) {
+                adminPasswordError.classList.remove('hidden');
+                isValid = false;
+            } else {
+                adminPasswordError.classList.add('hidden');
+            }
+            
+            if (isValid) {
+                // Prepare data for server request
+                const loginData = {
+                    email: adminEmailInput.value,
+                    password: adminPasswordInput.value,
+                    remember: adminRememberMeCheckbox.checked,
+                    admin: true
+                };
+                
+                // Show loading state
+                const submitButton = adminLoginForm.querySelector('button[type="submit"]');
+                const originalButtonText = submitButton.innerHTML;
+                submitButton.innerHTML = '<svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Logging in...';
+                submitButton.disabled = true;
+                
+                // Send login request to server
+                fetch('login_handler.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(loginData)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    // Reset button state
+                    submitButton.innerHTML = originalButtonText;
+                    submitButton.disabled = false;
+                    
+                    if (data.success && data.user.is_admin) {
+                        // Admin login successful
+                        localStorage.setItem('adminLoggedIn', 'true');
+                        localStorage.setItem('adminEmail', data.user.email);
+                        localStorage.setItem('adminName', data.user.name);
+                        
+                        // Show success toast
+                        showToast('Admin login successful! Redirecting...', false);
+                        
+                        // Redirect to admin dashboard after a short delay
+                        setTimeout(() => {
+                            window.location.href = 'admin_dashboard.html';
+                        }, 1500);
+                    } else {
+                        // Login failed
+                        showToast(data.message || 'Admin login failed. Please check your credentials.', true);
+                    }
+                })
+                .catch(error => {
+                    // Reset button state
+                    submitButton.innerHTML = originalButtonText;
+                    submitButton.disabled = false;
+                    
+                    // Show error toast
+                    showToast('An error occurred. Please try again later.', true);
+                    console.error('Error:', error);
+                });
+                
+                // Fallback for demo purposes if PHP is not available
+                setTimeout(() => {
+                    if (submitButton.disabled) {
+                        // If the button is still disabled after 3 seconds, assume PHP is not working
+                        submitButton.innerHTML = originalButtonText;
+                        submitButton.disabled = false;
+                        
+                        // Demo admin credentials check
+                        if (adminEmailInput.value === 'admin@olympiadbd.edu' && adminPasswordInput.value === 'admin123') {
+                            // Use localStorage for demo
+                            localStorage.setItem('adminLoggedIn', 'true');
+                            localStorage.setItem('adminEmail', adminEmailInput.value);
+                            localStorage.setItem('adminName', 'Admin User');
+                            
+                            // Show success toast
+                            showToast('Admin login successful! (Demo mode) Redirecting...', false);
+                            
+                            // Redirect to admin dashboard
+                            setTimeout(() => {
+                                window.location.href = 'admin_dashboard.html';
+                            }, 1500);
+                        } else {
+                            // Show error toast for demo
+                            showToast('Admin login failed. (Demo mode) Use admin@olympiadbd.edu / admin123', true);
+                        }
+                    }
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
